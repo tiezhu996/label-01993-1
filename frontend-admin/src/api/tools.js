@@ -25,6 +25,10 @@ export function hashGenerate(data) {
   return request({ url: '/tools/text/hash', method: 'post', data })
 }
 
+export function regexTest(data) {
+  return request({ url: '/tools/text/regex-test', method: 'post', data })
+}
+
 // File tools
 export function wordToPdf(file) {
   const formData = new FormData()

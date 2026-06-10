@@ -40,6 +40,12 @@ const routes = [
         meta: { title: '哈希生成器' }
       },
       {
+        path: 'tools/regex-tester',
+        name: 'RegexTester',
+        component: () => import('@/views/tools/RegexTester.vue'),
+        meta: { title: '正则测试' }
+      },
+      {
         path: 'tools/word-to-pdf',
         name: 'WordToPdf',
         component: () => import('@/views/tools/WordToPdf.vue'),
