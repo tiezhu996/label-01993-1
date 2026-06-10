@@ -1,0 +1,338 @@
+/* ========================================
+   Online Toolbox - Global Styles
+   Theme: Morandi Latte (Warm Professional)
+   ======================================== */
+
+:root {
+  --bg-main: #F8F5F2;
+  --bg-card: #FFFFFF;
+  --color-primary: #B99E8D;
+  --color-primary-hover: #A88B7A;
+  --color-primary-active: #8D7466;
+  --color-accent: #FF7A45;
+  --color-accent-hover: #E86A38;
+  --color-success: #52C41A;
+  --color-error: #F5222D;
+  --color-warning: #9B7B43;
+  --color-info: #96B8A7;
+  --text-primary: #3D3D3D;
+  --text-secondary: #888888;
+  --border-color: #E6E2DD;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --radius: 8px;
+  --sidebar-width: 200px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+  background-color: var(--bg-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========================================
+   Element UI Full Theme Override
+   Replaces default blue (#409EFF) with theme colors
+   ======================================== */
+
+/* --- Buttons --- */
+.el-button--primary {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  color: #fff !important;
+}
+.el-button--primary:hover,
+.el-button--primary:focus {
+  background-color: var(--color-primary-hover) !important;
+  border-color: var(--color-primary-hover) !important;
+  color: #fff !important;
+}
+.el-button--primary:active {
+  background-color: var(--color-primary-active) !important;
+  border-color: var(--color-primary-active) !important;
+}
+.el-button--primary.is-disabled,
+.el-button--primary.is-disabled:hover,
+.el-button--primary.is-disabled:focus,
+.el-button--primary.is-disabled:active {
+  background-color: #D5C8BF !important;
+  border-color: #D5C8BF !important;
+  color: #fff !important;
+}
+.el-button--primary.is-plain {
+  background-color: #F5F0EC !important;
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+}
+.el-button--primary.is-plain:hover,
+.el-button--primary.is-plain:focus {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  color: #fff !important;
+}
+.el-button--warning {
+  background-color: var(--color-accent) !important;
+  border-color: var(--color-accent) !important;
+}
+.el-button--warning:hover,
+.el-button--warning:focus {
+  background-color: var(--color-accent-hover) !important;
+  border-color: var(--color-accent-hover) !important;
+}
+.el-button--text {
+  color: var(--color-primary) !important;
+}
+.el-button--text:hover,
+.el-button--text:focus {
+  color: var(--color-primary-hover) !important;
+}
+
+/* --- Links --- */
+a, .el-link--primary {
+  color: var(--color-primary);
+}
+a:hover, .el-link--primary:hover {
+  color: var(--color-primary-hover);
+}
+.el-link--primary.is-underline:hover::after {
+  border-color: var(--color-primary) !important;
+}
+
+/* --- Input / Textarea --- */
+.el-input__inner:focus,
+.el-input.is-active .el-input__inner {
+  border-color: var(--color-primary) !important;
+}
+.el-textarea__inner:focus {
+  border-color: var(--color-primary) !important;
+}
+.el-input-group__append .el-button,
+.el-input-group__prepend .el-button {
+  color: var(--color-primary) !important;
+}
+
+/* --- Radio --- */
+.el-radio__input.is-checked .el-radio__inner {
+  border-color: var(--color-primary) !important;
+  background: var(--color-primary) !important;
+}
+.el-radio__input.is-checked + .el-radio__label {
+  color: var(--color-primary) !important;
+}
+.el-radio-button__orig-radio:checked + .el-radio-button__inner {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  box-shadow: -1px 0 0 0 var(--color-primary) !important;
+}
+.el-radio-button__inner:hover {
+  color: var(--color-primary) !important;
+}
+
+/* --- Checkbox --- */
+.el-checkbox__input.is-checked .el-checkbox__inner,
+.el-checkbox__input.is-indeterminate .el-checkbox__inner {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+.el-checkbox__input.is-checked + .el-checkbox__label {
+  color: var(--color-primary) !important;
+}
+.el-checkbox__inner:hover {
+  border-color: var(--color-primary) !important;
+}
+
+/* --- Switch --- */
+.el-switch.is-checked .el-switch__core {
+  border-color: var(--color-primary) !important;
+  background-color: var(--color-primary) !important;
+}
+
+/* --- Select / Dropdown --- */
+.el-select-dropdown__item.selected {
+  color: var(--color-primary) !important;
+}
+.el-select .el-input.is-focus .el-input__inner {
+  border-color: var(--color-primary) !important;
+}
+
+/* --- Tabs --- */
+.el-tabs__item.is-active {
+  color: var(--color-primary) !important;
+}
+.el-tabs__item:hover {
+  color: var(--color-primary) !important;
+}
+.el-tabs__active-bar {
+  background-color: var(--color-primary) !important;
+}
+
+/* --- Pagination --- */
+.el-pagination.is-background .el-pager li:not(.disabled).active {
+  background-color: var(--color-primary) !important;
+}
+.el-pager li:hover {
+  color: var(--color-primary) !important;
+}
+.el-pagination button:hover {
+  color: var(--color-primary) !important;
+}
+
+/* --- Tag --- */
+.el-tag--primary {
+  background-color: #F5F0EC !important;
+  border-color: #E6DDD6 !important;
+  color: var(--color-primary) !important;
+}
+
+/* --- Loading --- */
+.el-loading-spinner .circular .path {
+  stroke: var(--color-primary) !important;
+}
+.el-loading-spinner .el-loading-text {
+  color: var(--color-primary) !important;
+}
+
+/* --- Message / Notification --- */
+.el-message--info .el-message__content {
+  color: var(--text-primary) !important;
+}
+
+/* --- Table --- */
+.el-table th.el-table__cell {
+  background-color: #FAF8F6 !important;
+}
+
+/* --- Menu (sidebar) --- */
+.el-menu {
+  border-right: none !important;
+}
+.el-menu-item.is-active {
+  color: var(--color-primary) !important;
+}
+.el-menu-item:hover {
+  background-color: #F5F0EC !important;
+}
+.el-submenu__title:hover {
+  background-color: #F5F0EC !important;
+}
+
+/* --- Card --- */
+.el-card {
+  border-radius: var(--radius) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+/* --- Upload --- */
+.el-upload-dragger:hover {
+  border-color: var(--color-primary) !important;
+}
+.el-upload-dragger.is-dragover {
+  border-color: var(--color-primary) !important;
+  background-color: #F5F0EC !important;
+}
+.el-upload__tip {
+  color: var(--text-secondary) !important;
+}
+
+/* --- Alert info --- */
+.el-alert--info {
+  background-color: #F5F0EC !important;
+  color: var(--text-primary) !important;
+}
+.el-alert--info .el-alert__title {
+  color: var(--text-primary) !important;
+}
+
+/* --- Step --- */
+.el-step__head.is-finish {
+  color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+.el-step__title.is-finish {
+  color: var(--color-primary) !important;
+}
+.el-step__head.is-process {
+  color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+
+/* Page card */
+.page-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-color);
+}
+
+/* Tool page layout */
+.tool-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.tool-page .page-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.tool-page .page-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.tool-section {
+  margin-bottom: 24px;
+}
+
+.tool-section .section-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.result-area {
+  background: #FAFAF8;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 16px;
+  min-height: 80px;
+  word-break: break-all;
+  font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.action-bar {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #D0C8C0;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
