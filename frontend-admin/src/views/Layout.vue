@@ -26,6 +26,7 @@
           <el-menu-item index="/tools/base64">Base64 编解码</el-menu-item>
           <el-menu-item index="/tools/url-encode">URL 编解码</el-menu-item>
           <el-menu-item index="/tools/hash">哈希生成器</el-menu-item>
+          <el-menu-item index="/tools/regex">正则表达式测试</el-menu-item>
         </el-submenu>
 
         <el-submenu index="file-tools">

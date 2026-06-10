@@ -10,7 +10,14 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
 import java.util.Base64;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.regex.PatternSyntaxException;
 
 @Slf4j
 @Service
@@ -94,6 +101,61 @@ public class TextToolService {
         } catch (NoSuchAlgorithmException e) {
             throw new BusinessException("算法不可用：" + algorithm);
         }
+    }
+
+    public Map<String, Object> regexMatch(String pattern, String flags, String text) {
+        log.info("Regex match: pattern={}, flags={}, textLength={}", pattern, flags, text.length());
+        try {
+            int flagBits = 0;
+            if (flags != null) {
+                if (flags.contains("i")) flagBits |= Pattern.CASE_INSENSITIVE;
+                if (flags.contains("m")) flagBits |= Pattern.MULTILINE;
+                if (flags.contains("s")) flagBits |= Pattern.DOTALL;
+            }
+
+            Pattern p = Pattern.compile(pattern, flagBits);
+            Matcher m = p.matcher(text);
+
+            List<Map<String, Object>> matches = new ArrayList<>();
+            boolean isGlobal = flags != null && flags.contains("g");
+
+            if (isGlobal) {
+                while (m.find()) {
+                    matches.add(buildMatchMap(m));
+                }
+            } else {
+                if (m.find()) {
+                    matches.add(buildMatchMap(m));
+                }
+            }
+
+            Map<String, Object> result = new HashMap<>();
+            result.put("totalMatches", matches.size());
+            result.put("matches", matches);
+            return result;
+        } catch (PatternSyntaxException e) {
+            throw new BusinessException("正则表达式语法错误：" + e.getMessage());
+        }
+    }
+
+    private Map<String, Object> buildMatchMap(Matcher m) {
+        Map<String, Object> matchMap = new HashMap<>();
+        matchMap.put("match", m.group());
+        matchMap.put("start", m.start());
+        matchMap.put("end", m.end());
+
+        List<Map<String, Object>> groups = new ArrayList<>();
+        int groupCount = m.groupCount();
+        for (int i = 1; i <= groupCount; i++) {
+            Map<String, Object> groupMap = new HashMap<>();
+            groupMap.put("index", i);
+            groupMap.put("value", m.group(i));
+            groupMap.put("start", m.start(i));
+            groupMap.put("end", m.end(i));
+            groups.add(groupMap);
+        }
+        matchMap.put("groups", groups);
+        return matchMap;
     }
 
     private String capitalizeWords(String text) {
