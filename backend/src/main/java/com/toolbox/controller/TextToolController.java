@@ -3,6 +3,7 @@ package com.toolbox.controller;
 import com.toolbox.common.Result;
 import com.toolbox.dto.Base64Request;
 import com.toolbox.dto.HashRequest;
+import com.toolbox.dto.RegexRequest;
 import com.toolbox.dto.TextCaseRequest;
 import com.toolbox.dto.UrlEncodeRequest;
 import com.toolbox.service.TextToolService;
@@ -61,6 +62,13 @@ public class TextToolController {
         logService.logUsage("HASH", request.getAlgorithm(), 1, getIp(httpRequest));
         Map<String, String> data = new HashMap<>();
         data.put("result", result);
+        return Result.success(data);
+    }
+
+    @PostMapping("/regex")
+    public Result<Map<String, Object>> regex(@Valid @RequestBody RegexRequest request, HttpServletRequest httpRequest) {
+        Map<String, Object> data = textToolService.regexTest(request.getPattern(), request.getText(), request.getFlags());
+        logService.logUsage("REGEX_TEST", request.getFlags(), 1, getIp(httpRequest));
         return Result.success(data);
     }
 

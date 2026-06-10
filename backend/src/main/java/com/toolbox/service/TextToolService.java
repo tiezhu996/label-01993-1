@@ -10,7 +10,14 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
 import java.util.Base64;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.regex.PatternSyntaxException;
 
 @Slf4j
 @Service
@@ -94,6 +101,81 @@ public class TextToolService {
         } catch (NoSuchAlgorithmException e) {
             throw new BusinessException("算法不可用：" + algorithm);
         }
+    }
+
+    public Map<String, Object> regexTest(String pattern, String text, String flags) {
+        if (pattern == null || pattern.isEmpty()) {
+            throw new BusinessException("正则表达式不能为空");
+        }
+        if (text == null) {
+            text = "";
+        }
+        log.info("Regex test: patternLen={}, textLen={}, flags={}", pattern.length(), text.length(), flags);
+
+        int flagBits = 0;
+        boolean global = false;
+        if (flags != null) {
+            for (char c : flags.toCharArray()) {
+                switch (c) {
+                    case 'g': global = true; break;
+                    case 'i': flagBits |= Pattern.CASE_INSENSITIVE; break;
+                    case 'm': flagBits |= Pattern.MULTILINE; break;
+                    case 's': flagBits |= Pattern.DOTALL; break;
+                    case 'u': flagBits |= Pattern.UNICODE_CASE; break;
+                    case 'x': flagBits |= Pattern.COMMENTS; break;
+                    default: break;
+                }
+            }
+        }
+
+        Pattern compiled;
+        try {
+            compiled = Pattern.compile(pattern, flagBits);
+        } catch (PatternSyntaxException e) {
+            throw new BusinessException("正则表达式语法错误：" + e.getDescription());
+        }
+
+        Matcher matcher = compiled.matcher(text);
+        List<Map<String, Object>> matches = new ArrayList<>();
+        int safetyLimit = 10000;
+        while (matcher.find()) {
+            Map<String, Object> match = new HashMap<>();
+            match.put("match", matcher.group());
+            match.put("start", matcher.start());
+            match.put("end", matcher.end());
+            int groupCount = matcher.groupCount();
+            List<Map<String, Object>> groups = new ArrayList<>();
+            for (int i = 1; i <= groupCount; i++) {
+                Map<String, Object> g = new HashMap<>();
+                g.put("index", i);
+                g.put("value", matcher.group(i));
+                int gs = -1;
+                int ge = -1;
+                try {
+                    gs = matcher.start(i);
+                    ge = matcher.end(i);
+                } catch (Exception ignore) {
+                    // group did not match
+                }
+                g.put("start", gs);
+                g.put("end", ge);
+                groups.add(g);
+            }
+            match.put("groups", groups);
+            matches.add(match);
+            if (!global) break;
+            if (matches.size() >= safetyLimit) break;
+            // avoid infinite loop on zero-width matches
+            if (matcher.start() == matcher.end()) {
+                if (matcher.end() >= text.length()) break;
+            }
+        }
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("matched", !matches.isEmpty());
+        result.put("count", matches.size());
+        result.put("matches", matches);
+        return result;
     }
 
     private String capitalizeWords(String text) {
