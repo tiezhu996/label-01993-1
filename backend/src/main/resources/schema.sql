@@ -87,6 +87,7 @@ INSERT INTO tool (category_id, name, code, description, icon, route_path, sort_o
 (1, 'Base64 编解码', 'BASE64', '将文本编码为 Base64 或将 Base64 解码为原始文本', 'el-icon-connection', '/tools/base64', 2, 1),
 (1, 'URL 编解码', 'URL_ENCODE', '对 URL 字符串进行编码或解码', 'el-icon-link', '/tools/url-encode', 3, 1),
 (1, '哈希生成器', 'HASH', '生成 MD5、SHA-1、SHA-256、SHA-512 哈希值', 'el-icon-key', '/tools/hash', 4, 1),
+(1, '正则测试', 'REGEX_TEST', '在线测试正则表达式，支持匹配结果展示和捕获分组高亮', 'el-icon-search', '/tools/regex-tester', 5, 1),
 (2, 'Word 转 PDF', 'WORD_TO_PDF', '将 Word 文档（.docx）转换为 PDF 格式', 'el-icon-document-copy', '/tools/word-to-pdf', 1, 1),
 (3, 'AES 加解密', 'AES', 'AES 对称加密与解密', 'el-icon-lock', '/tools/aes', 1, 1),
 (3, 'DES 加解密', 'DES', 'DES 对称加密与解密', 'el-icon-unlock', '/tools/des', 2, 1),

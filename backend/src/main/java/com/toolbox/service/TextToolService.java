@@ -10,7 +10,14 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
 import java.util.Base64;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.regex.PatternSyntaxException;
 
 @Slf4j
 @Service
@@ -149,5 +156,75 @@ public class TextToolService {
             }
         }
         return sb.toString();
+    }
+
+    public Map<String, Object> regexTest(String patternStr, String text, String flagsStr) {
+        log.info("Regex test: pattern={}, flags={}", patternStr, flagsStr);
+        if (patternStr == null || patternStr.isEmpty()) {
+            throw new BusinessException("正则表达式不能为空");
+        }
+        if (text == null) {
+            text = "";
+        }
+
+        int flags = 0;
+        if (flagsStr != null) {
+            for (char c : flagsStr.toCharArray()) {
+                switch (c) {
+                    case 'i': flags |= Pattern.CASE_INSENSITIVE; break;
+                    case 'm': flags |= Pattern.MULTILINE; break;
+                    case 's': flags |= Pattern.DOTALL; break;
+                    case 'u': flags |= Pattern.UNICODE_CASE; break;
+                    case 'g': break;
+                }
+            }
+        }
+
+        Pattern pattern;
+        try {
+            pattern = Pattern.compile(patternStr, flags);
+        } catch (PatternSyntaxException e) {
+            throw new BusinessException("正则表达式语法错误: " + e.getDescription());
+        }
+
+        Matcher matcher = pattern.matcher(text);
+        List<Map<String, Object>> matches = new ArrayList<>();
+        int matchCount = 0;
+        int groupCount = pattern.matcher("").groupCount();
+
+        while (matcher.find()) {
+            Map<String, Object> match = new HashMap<>();
+            match.put("index", matchCount);
+            match.put("start", matcher.start());
+            match.put("end", matcher.end());
+            match.put("match", matcher.group());
+
+            List<Map<String, Object>> groups = new ArrayList<>();
+            for (int i = 1; i <= matcher.groupCount(); i++) {
+                Map<String, Object> group = new HashMap<>();
+                group.put("index", i);
+                group.put("start", matcher.start(i));
+                group.put("end", matcher.end(i));
+                group.put("value", matcher.group(i));
+                groups.add(group);
+            }
+            match.put("groups", groups);
+            matches.add(match);
+            matchCount++;
+
+            if (matcher.start() == matcher.end()) {
+                if (matcher.end() + 1 <= text.length()) {
+                    matcher.region(matcher.end() + 1, text.length());
+                } else {
+                    break;
+                }
+            }
+        }
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("matchCount", matchCount);
+        result.put("groupCount", groupCount);
+        result.put("matches", matches);
+        return result;
     }
 }
