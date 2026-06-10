@@ -10,7 +10,9 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.util.Base64;
+import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 @Slf4j
 @Service
@@ -94,6 +96,70 @@ public class TextToolService {
         } catch (NoSuchAlgorithmException e) {
             throw new BusinessException("算法不可用：" + algorithm);
         }
+    }
+
+    public Map<String, Object> regexTest(String pattern, String text, String flags) {
+        if (pattern == null || pattern.isEmpty()) {
+            throw new BusinessException("正则表达式不能为空");
+        }
+        if (text == null) {
+            throw new BusinessException("测试文本不能为空");
+        }
+        log.info("Regex test: pattern={}, flags={}, textLength={}", pattern, flags, text.length());
+
+        try {
+            int flagBits = parseFlags(flags);
+            Pattern compiled = Pattern.compile(pattern, flagBits);
+            Matcher matcher = compiled.matcher(text);
+
+            List<Map<String, Object>> matches = new ArrayList<>();
+            int matchIndex = 0;
+            while (matcher.find()) {
+                Map<String, Object> matchInfo = new LinkedHashMap<>();
+                matchInfo.put("index", matchIndex++);
+                matchInfo.put("start", matcher.start());
+                matchInfo.put("end", matcher.end());
+                matchInfo.put("match", matcher.group());
+
+                List<Map<String, Object>> groups = new ArrayList<>();
+                for (int i = 1; i <= matcher.groupCount(); i++) {
+                    Map<String, Object> groupInfo = new LinkedHashMap<>();
+                    groupInfo.put("groupIndex", i);
+                    groupInfo.put("value", matcher.group(i));
+                    groupInfo.put("start", matcher.start(i));
+                    groupInfo.put("end", matcher.end(i));
+                    groups.add(groupInfo);
+                }
+                matchInfo.put("groups", groups);
+                matches.add(matchInfo);
+            }
+
+            Map<String, Object> result = new LinkedHashMap<>();
+            result.put("matches", matches);
+            result.put("matchCount", matches.size());
+            result.put("groupCount", matches.isEmpty() ? 0 : ((Map<String, Object>) matches.get(0).get("groups")).size());
+            return result;
+        } catch (Exception e) {
+            throw new BusinessException("正则表达式语法错误：" + e.getMessage());
+        }
+    }
+
+    private int parseFlags(String flags) {
+        if (flags == null || flags.isEmpty()) {
+            return 0;
+        }
+        int flagBits = 0;
+        for (char c : flags.toCharArray()) {
+            switch (c) {
+                case 'i': flagBits |= Pattern.CASE_INSENSITIVE; break;
+                case 'm': flagBits |= Pattern.MULTILINE; break;
+                case 's': flagBits |= Pattern.DOTALL; break;
+                case 'u': flagBits |= Pattern.UNICODE_CASE; break;
+                case 'x': flagBits |= Pattern.COMMENTS; break;
+                default: break;
+            }
+        }
+        return flagBits;
     }
 
     private String capitalizeWords(String text) {
